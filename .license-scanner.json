@@ -1,0 +1,12 @@
+{
+  "exceptions": {
+    "format@0.2.2": {
+      "reason": "MIT per package.json legacy 'licenses' array, Readme and format.js header (Copyright Sami Samhuri); scanner cannot read the legacy field. Transitive via developer-portal/docs: zudoku > remark-frontmatter > micromark-extension-frontmatter > fault.",
+      "expires": "2027-06-30"
+    },
+    "zudoku@0.93.2": {
+      "reason": "MIT per bundled LICENSE.md (Copyright (c) Zuplo, Inc.); package.json omits the license field. Direct dependency of developer-portal/docs.",
+      "expires": "2027-06-30"
+    }
+  }
+}
