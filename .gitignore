@@ -6,3 +6,13 @@ junit.xml
 coverage
 *.idea
 .DS_Store
+
+# Developer Portal
+developer-portal/**/dist
+developer-portal/.zuplo
+
+# Zuplo project files (proprietary @zuplo/* deps fail the Mojaloop license scan) - kept local only
+developer-portal/package.json
+developer-portal/package-lock.json
+developer-portal/zuplo.jsonc
+developer-portal/config/

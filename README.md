@@ -2,9 +2,31 @@
 
 API Snippets makes it easy to work with Mojaloop's APIs, by breaking down the definitions into reusable, composable chunks.
 
-## Swagger UI Api Preview
+## FSPIOP and Third-party API Preview
 
-https://docs.mojaloop.io/api-snippets/
+### First time setup
+
+Install all dependencies needed for the developer portal:
+
+```bash
+npm run dev:portal:install
+```
+
+### Development
+
+Build the API spec files:
+
+```bash
+npm run build
+```
+
+Then start the developer portal to view the changes:
+
+```bash
+npm run dev:portal
+```
+
+![Local API Preview](./docs/local-api-preview.jpg "Local API Preview")
 
 ## CI/CD
 
