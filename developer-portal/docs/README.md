@@ -1,6 +1,12 @@
 # Mojaloop Developer Portal
 
-The Mojaloop Developer Portal provides API references and interactive documentation for building interoperable, inclusive instant payment systems with Mojaloop. Built with the [Zudoku](https://zudoku.dev) documentation framework, it brings together architectural overviews, integration guides, and OpenAPI-driven references for Mojaloop services.
+
+> **Scope:** Currently this portal covers **only** the following Mojaloop APIs:
+>
+> - **FSPIOP API** — v1.1, v2.0, and v2.0 (ISO 20022), served under `/api-fspiop`
+> - **Third-party APIs** — v1.0, v2.0 Admin, and v2.0 Payment Initiation, served under `/api-thirdparty`
+>
+> Other Mojaloop APIs (e.g., Administration/Central Ledger, Settlement, Oracle, ALS Admin) are not yet included.
 
 ## Getting Started
 
@@ -22,8 +28,9 @@ You can start editing documentation pages in `pages/` (such as `pages/introducti
 
 - **Documentation**:
   - `pages/introduction.mdx` — Overview of Mojaloop, the problems it solves, and core platform capabilities.
-  - `pages/technical-overview.mdx` — Deep-dive into Mojaloop's microservices architecture, core services, transaction lifecycle (discovery, agreement, transfer), and security.
-- **API Reference**: Configured in `zudoku.config.tsx` to serve interactive OpenAPI definitions for Mojaloop services from `../docs`.
+- **API Reference**: Configured in `zudoku.config.tsx` to serve interactive OpenAPI definitions from `apis/`, limited to the FSPIOP API and the Third-party APIs:
+  - FSPIOP: `fspiop-rest-v1.1-openapi3-snippets.yaml`, `fspiop-rest-v2.0-openapi3-snippets.yaml`, `fspiop-rest-v2.0-ISO20022-openapi3-snippets.yaml`
+  - Third-party: `thirdparty-v1.0-openapi3-snippets.yaml`, `thirdparty-v2.0-admin-snippets.yaml`, `thirdparty-v2.0-payment-initiation-snippets.yaml`
 
 ## Learn More
 
