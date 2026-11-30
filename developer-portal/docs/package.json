@@ -15,6 +15,14 @@
     "react-dom": ">=19.2.0",
     "zudoku": "0.93.2"
   },
+  "overrides": {
+    "@hono/node-server": "^2.1.11",
+    "glob@>=10": "14.0.2",
+    "hono": "^4.13.23",
+    "minimatch@>=7": "11.0.8",
+    "postcss-selector-parser": "^6.1.6",
+    "toml": "^5.0.1"
+  },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
