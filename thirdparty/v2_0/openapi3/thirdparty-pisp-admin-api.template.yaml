@@ -25,11 +25,9 @@ paths:
     $ref: paths/tppAccountRequest_ID.yaml
   /tppAccountRequest/{ID}/error:
     $ref: paths/tppAccountRequest_ID_error.yaml
-  /tppAccounts/{accountRequestId}:
+  /tppAccounts/{ID}:
     $ref: 'paths/tppAccounts_ID.yaml'
-  /tppAccounts/{accountRequestId}/{signedChallenge}:
-    $ref: 'paths/tppAccounts_accountRequestId_signedChallenge.yaml'
-  /tppAccounts/{accountRequestId}/error:
+  /tppAccounts/{ID}/error:
     $ref: 'paths/tppAccounts_ID_error.yaml'
   /tppConsentRequests:
     $ref: 'paths/tppConsentRequests.yaml'

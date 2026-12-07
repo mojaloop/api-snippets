@@ -283,12 +283,13 @@ paths:
             schema:
               $ref: '#/components/schemas/tppAccountsIDPutResponse'
             example:
-              - accountNickname: dfspa.user.nickname1
-                id: dfspa.username.1234
-                currency: ZAR
-              - accountNickname: dfspa.user.nickname2
-                id: dfspa.username.5678
-                currency: USD
+              accountList:
+                - accountNickname: dfspa.user.nickname1
+                  id: dfspa.username.1234
+                  currency: ZAR
+                - accountNickname: dfspa.user.nickname2
+                  id: dfspa.username.5678
+                  currency: USD
       responses:
         '200':
           $ref: '#/components/responses/200'
@@ -2568,12 +2569,12 @@ components:
       properties:
         accountRequestId:
           $ref: '#/components/schemas/CorrelationId'
-        partyItentifier:
-          $ref: '#/components/schemas/PartyIdentifier'
+        partyIdInfo:
+          $ref: '#/components/schemas/PartyIdInfo'
         authChannels:
           type: array
-          minLength: 1
-          maxLength: 256
+          minItems: 1
+          maxItems: 256
           items:
             $ref: '#/components/schemas/ConsentRequestChannelType'
         callbackUri:
@@ -2600,7 +2601,7 @@ components:
       type: object
       description: |-
         Used by: PISP
-        This is the message that the DFSP sends to the PISP to inform the PISP that  the accountRequest has been accepted, and to communicate to the PISP which  `authChannel` it should use to authenticate their user with. I.e. it is a response to a POST /tppAccountsRequest request, or a GET /tppAccountsRequest/{ID} request.
+        This is the message that the DFSP sends to the PISP to inform the PISP that  the accountRequest has been accepted, and to communicate to the PISP which  `authChannels` it should use to authenticate their user with. I.e. it is a response to a POST /tppAccountsRequest request, or a GET /tppAccountsRequest/{ID} request.
         When a PISP requests a series of permissions from a DFSP on behalf of a DFSP's customer,  not all the permissions requested may be granted by the DFSP. Conversely,  the out-of-loop authorization process may result in additional privileges  being granted by the account holder to the PISP. The `PUT /tppAccountsRequest/<ID>`  resource returns the current state of the permissions relating to a particular authorization request. 
           
       properties:
@@ -2687,12 +2688,12 @@ components:
         The PUT /accounts/{ID} response is used to inform the requester of the result of a request for accounts information. The identifier ID given in the call are the values given in the original request.
         https://github.com/mojaloop/documentation/blob/main/website/versioned_docs/v2.0.0/api/thirdparty/data-models.md#31121--put-accountsid
       properties:
-        accounts:
+        accountList:
           $ref: '#/components/schemas/AccountList'
         extensionList:
           $ref: '#/components/schemas/ExtensionList'
       required:
-        - accounts
+        - accountList
     ScopeAction:
       title: ScopeAction
       type: string
@@ -3586,20 +3587,6 @@ components:
       schema:
         type: string
       description: The identifier value.
-    accountRequestId:
-      name: accountRequestId
-      in: path
-      required: true
-      schema:
-        $ref: '#/components/schemas/CorrelationId'
-      description: The account request identifier.
-    SignedChallenge:
-      name: SignedChallenge
-      in: path
-      required: true
-      schema:
-        type: string
-      description: The signed challenge value.
     Type:
       name: Type
       in: path

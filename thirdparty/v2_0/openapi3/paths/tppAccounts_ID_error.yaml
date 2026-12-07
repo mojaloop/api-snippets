@@ -1,6 +1,6 @@
 parameters:
   #Path
-  - $ref: ../components/parameters/accountRequestId.yaml
+  - $ref: ../components/parameters/ID.yaml
   #Headers
   - $ref: ../components/parameters/Content-Type.yaml
   - $ref: ../components/parameters/Date.yaml
@@ -13,7 +13,7 @@ parameters:
   - $ref: ../components/parameters/FSPIOP-HTTP-Method.yaml
 put:
   description: |
-    The HTTP request `PUT /tppAccounts/{accountRequestId}/error` is used by the DFSP to inform the requester that an account list request has given rise to an error.
+    The HTTP request `PUT /ttpAccounts/{ID}/error` is used to return error information
   operationId: UpdateAccountsByUserIdError
   summary: UpdateAccountsByUserIdError
   tags:
