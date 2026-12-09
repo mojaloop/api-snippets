@@ -742,6 +742,16 @@ components:
         - ZAR
         - ZMW
         - ZWD
+    CurrencyConverter:
+      title: CurrencyConverter
+      type: string
+      enum:
+        - PAYER
+        - PAYEE
+      description: >-
+        Below are the allowed values for the enumeration CurrencyConverter. -
+        PAYER - Currency conversion should be performed by the payer. - PAYEE -
+        Currency conversion should be performed by the payee.
     DateOfBirth:
       title: DateofBirth (type Date)
       type: string
@@ -953,6 +963,27 @@ components:
       minLength: 1
       maxLength: 32
       description: FSP identifier.
+    FxRate:
+      title: FxRate
+      type: object
+      additionalProperties: false
+      description: >-
+        The FxRate object contains information about a currency conversion in
+        the transfer. It can be used by parties to the transfer to exchange
+        information with each other about the exchange rate for the transfer, to
+        ensure that the best rate can be agreed on.
+      properties:
+        sourceAmount:
+          allOf:
+            - $ref: "#/components/schemas/Money"
+            - description: The amount of the transfer in the source currency.
+        targetAmount:
+          allOf:
+            - $ref: "#/components/schemas/Money"
+            - description: The amount of the transfer in the target currency.
+      required:
+        - sourceAmount
+        - targetAmount
     GeoCode:
       title: GeoCode
       type: object
@@ -1169,6 +1200,29 @@ components:
           $ref: "#/components/schemas/PartyPersonalInfo"
       required:
         - partyIdInfo
+    Party-2:
+      title: Party
+      type: object
+      additionalProperties: false
+      description: Data model for the complex type Party.
+      properties:
+        partyIdInfo:
+          $ref: "#/components/schemas/PartyIdInfo-2"
+        merchantClassificationCode:
+          $ref: "#/components/schemas/MerchantClassificationCode"
+        name:
+          $ref: "#/components/schemas/PartyName"
+        personalInfo:
+          $ref: "#/components/schemas/PartyPersonalInfo"
+        supportedCurrencies:
+          type: array
+          description: Currencies in which the party can receive funds.
+          items:
+            $ref: "#/components/schemas/Currency"
+          minItems: 0
+          maxItems: 16
+      required:
+        - partyIdInfo
     PartyComplexName:
       title: PartyComplexName
       type: object
@@ -1194,6 +1248,25 @@ components:
           $ref: "#/components/schemas/PartySubIdOrType"
         fspId:
           $ref: "#/components/schemas/FspId"
+      required:
+        - partyIdType
+        - partyIdentifier
+    PartyIdInfo-2:
+      title: PartyIdInfo
+      type: object
+      additionalProperties: false
+      description: >-
+        Data model for the complex type PartyIdInfo. An ExtensionList element
+        has been added to this reqeust in version v1.1
+      properties:
+        partyIdType:
+          $ref: "#/components/schemas/PartyIdType-2"
+        partyIdentifier:
+          $ref: "#/components/schemas/PartyIdentifier"
+        partySubIdOrType:
+          $ref: "#/components/schemas/PartySubIdOrType"
+        fspId:
+          $ref: "#/components/schemas/FspId"
         extensionList:
           $ref: "#/components/schemas/ExtensionList"
       required:
@@ -1212,8 +1285,6 @@ components:
           $ref: "#/components/schemas/PartySubIdOrType"
         fspId:
           $ref: "#/components/schemas/FspId"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - partyIdType
         - partyIdentifier
@@ -1341,6 +1412,64 @@ components:
 
         specific access to a given account.
       example: PERSONAL_ID
+    PartyIdType-2:
+      title: PartyIdType
+      type: string
+      enum:
+        - MSISDN
+        - EMAIL
+        - PERSONAL_ID
+        - BUSINESS
+        - DEVICE
+        - ACCOUNT_ID
+        - IBAN
+        - ALIAS
+      description: >-
+        Below are the allowed values for the enumeration.
+
+        - MSISDN - An MSISDN (Mobile Station International Subscriber Directory
+        Number, that is, the phone number) is used as reference to a
+        participant. The MSISDN identifier should be in international format
+        according to the [ITU-T E.164
+        standard](https://www.itu.int/rec/T-REC-E.164/en). Optionally, the
+        MSISDN may be prefixed by a single plus sign, indicating the
+        international prefix.
+
+        - EMAIL - An email is used as reference to a participant. The format of
+        the email should be according to the informational [RFC
+        3696](https://tools.ietf.org/html/rfc3696).
+
+        - PERSONAL_ID - A personal identifier is used as reference to a
+        participant. Examples of personal identification are passport number,
+        birth certificate number, and national registration number. The
+        identifier number is added in the PartyIdentifier element. The personal
+        identifier type is added in the PartySubIdOrType element.
+
+        - BUSINESS - A specific Business (for example, an organization or a
+        company) is used as reference to a participant. The BUSINESS identifier
+        can be in any format. To make a transaction connected to a specific
+        username or bill number in a Business, the PartySubIdOrType element
+        should be used.
+
+        - DEVICE - A specific device (for example, a POS or ATM) ID connected to
+        a specific business or organization is used as reference to a Party. For
+        referencing a specific device under a specific business or organization,
+        use the PartySubIdOrType element.
+
+        - ACCOUNT_ID - A bank account number or FSP account ID should be used as
+        reference to a participant. The ACCOUNT_ID identifier can be in any
+        format, as formats can greatly differ depending on country and FSP.
+
+        - IBAN - A bank account number or FSP account ID is used as reference to
+        a participant. The IBAN identifier can consist of up to 34 alphanumeric
+        characters and should be entered without whitespace.
+
+        - ALIAS An alias is used as reference to a participant. The alias should
+        be created in the FSP as an alternative reference to an account owner.
+        Another example of an alias is a username in the FSP system. The ALIAS
+        identifier can be in any format. It is also possible to use the
+        PartySubIdOrType element for identifying an account under an Alias
+        defined by the PartyIdentifier.
     PartyIdTypeTPLink:
       title: PartyIdTypeTPLink
       type: string
@@ -1426,78 +1555,55 @@ components:
     QuotesPostRequest:
       title: QuotesPostRequest
       type: object
+      additionalProperties: false
       description: The object sent in the POST /quotes request.
       properties:
         quoteId:
           $ref: "#/components/schemas/CorrelationId"
-          description: >-
-            Common ID between the FSPs for the quote object, decided by the
-            Payer FSP. The ID should be reused for resends of the same quote for
-            a transaction. A new ID should be generated for each new quote for a
-            transaction.
-          example: b51ec534-ee48-4575-b6a9-ead2955b8069
         transactionId:
           $ref: "#/components/schemas/CorrelationId"
-          description: >-
-            Common ID (decided by the Payer FSP) between the FSPs for the future
-            transaction object. The actual transaction will be created as part
-            of a successful transfer process. The ID should be reused for
-            resends of the same quote for a transaction. A new ID should be
-            generated for each new quote for a transaction.
-          example: a8323bc6-c228-4df2-ae82-e5a997baf899
         transactionRequestId:
           $ref: "#/components/schemas/CorrelationId"
-          description: Identifies an optional previously-sent transaction request.
-          example: a8323bc6-c228-4df2-ae82-e5a997baf890
         payee:
-          $ref: "#/components/schemas/Party"
-          description: Information about the Payee in the proposed financial transaction.
+          $ref: "#/components/schemas/Party-2"
         payer:
-          $ref: "#/components/schemas/Party"
-          description: Information about the Payer in the proposed financial transaction.
+          $ref: "#/components/schemas/Party-2"
         amountType:
           $ref: "#/components/schemas/AmountType"
-          description: SEND for send amount, RECEIVE for receive amount.
-          example: SEND
         amount:
           $ref: "#/components/schemas/Money"
-          description: >-
-            Depending on amountType - If SEND - The amount the Payer would like
-            to send, that is, the amount that should be withdrawn from the Payer
-            account including any fees. The amount is updated by each
-            participating entity in the transaction. If RECEIVE - The amount the
-            Payee should receive, that is, the amount that should be sent to the
-            receiver exclusive any fees. The amount is not updated by any of the
-            participating entities.
         fees:
           $ref: "#/components/schemas/Money"
-          description: >-
-            The fees in the transaction. The fees element should be empty if
-            fees should be non-disclosed. The fees element should be non-empty
-            if fees should be disclosed.
         transactionType:
           $ref: "#/components/schemas/TransactionType"
-          description: Type of transaction for which the quote is requested.
+        converter:
+          allOf:
+            - $ref: "#/components/schemas/CurrencyConverter"
+            - description: >-
+                An optional field which will allow the payer DFSP to specify
+                which DFSP it wants to undertake currency conversion. This is
+                useful incase of if the sender wants the recipient to receive a
+                specified amount of the target currency, but the payer DFSP does
+                not want to undertake the currency conversion. In this case, the
+                amount of the transfer would be expressed in the target currency
+                and the amountType would be set to RECEIVE.
+        currencyConversion:
+          allOf:
+            - $ref: "#/components/schemas/FxRate"
+            - description: >-
+                Used by the debtor party if it wants to share information about
+                the currency conversion it proposes to make; or if it is
+                required by scheme rules to share this information. This object
+                contains the amount of the transfer in the source and target
+                currencies, but does not identify the FXP being used.
         geoCode:
           $ref: "#/components/schemas/GeoCode"
-          description: >-
-            Longitude and Latitude of the initiating Party. Can be used to
-            detect fraud.
         note:
           $ref: "#/components/schemas/Note"
-          description: A memo that will be attached to the transaction.
-          example: Free-text memo.
         expiration:
           $ref: "#/components/schemas/DateTime"
-          description: >-
-            Expiration is optional. It can be set to get a quick failure in case
-            the peer FSP takes too long to respond. Also, it may be beneficial
-            for Consumer, Agent, and Merchant to know that their request has a
-            time limit.
-          example: "2016-05-24T08:38:08.699-04:00"
         extensionList:
           $ref: "#/components/schemas/ExtensionList"
-          description: Optional extension, specific to deployment.
       required:
         - quoteId
         - transactionId
@@ -1698,8 +1804,6 @@ components:
           $ref: "#/components/schemas/AuthorizationResponseTypeAccepted"
         signedPayload:
           $ref: "#/components/schemas/SignedPayloadFIDO"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - responseType
         - signedPayload
@@ -1713,8 +1817,6 @@ components:
           $ref: "#/components/schemas/AuthorizationResponseTypeAccepted"
         signedPayload:
           $ref: "#/components/schemas/SignedPayloadGeneric"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - responseType
         - signedPayload
@@ -1774,8 +1876,6 @@ components:
             set to get a quick failure in case the peer FSP takes too long to
             respond.
           example: "2016-05-24T08:38:08.699-04:00"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - transactionRequestId
         - payee
@@ -1847,8 +1947,6 @@ components:
           description: >-
             The time by which the transfer must be completed, set by the payee
             DFSP.
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - transactionRequestId
         - transactionId
@@ -1874,8 +1972,6 @@ components:
           oneOf:
             - $ref: "#/components/schemas/TransfersPostRequestGeneric"
             - $ref: "#/components/schemas/TransfersPostRequestFIDO"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - executionRequestId
         - transactionRequestId
@@ -1902,8 +1998,6 @@ components:
           $ref: "#/components/schemas/DateTime"
         transactionState:
           $ref: "#/components/schemas/TransactionState"
-        extensionList:
-          $ref: "#/components/schemas/ExtensionList"
       required:
         - transactionRequestState
         - transactionState
