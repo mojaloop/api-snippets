@@ -1,4 +1,18 @@
 # Changelog: [mojaloop/api-snippets](https://github.com/mojaloop/api-snippets)
+### [18.4.4](https://github.com/mojaloop/api-snippets/compare/v18.4.3...v18.4.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** scope the minimatch override so the release step can run ([#256](https://github.com/mojaloop/api-snippets/issues/256)) ([01fa8fc](https://github.com/mojaloop/api-snippets/commit/01fa8fce05c2066ceb322afdc3a96e69e2333306))
+* **pisp:** reduce minimum length for WebAuthn attestationObject ([#222](https://github.com/mojaloop/api-snippets/issues/222)) ([d6fcdeb](https://github.com/mojaloop/api-snippets/commit/d6fcdeba9e8440b0cb555a95b772a6b9cb7b6bcf))
+
+
+### Maintenance
+
+* **deps:** update dependencies, apply security patches and move to Node 26 ([#250](https://github.com/mojaloop/api-snippets/issues/250)) ([fcce565](https://github.com/mojaloop/api-snippets/commit/fcce56589dd8ca52a495260aaf2922dac81a7bdb))
+* ignore mac os .ds_store ([#246](https://github.com/mojaloop/api-snippets/issues/246)) ([c339772](https://github.com/mojaloop/api-snippets/commit/c339772e982913a29738bafbb9c46404cf359089))
+
 ### [18.4.3](https://github.com/mojaloop/api-snippets/compare/v18.4.2...v18.4.3) (2026-09-22)
 
 
