@@ -239,7 +239,7 @@ paths:
       summary: UpdateAccountRequest
       description: |
         A DFSP uses this callback to (1) inform the PISP that the accountRequest has been accepted,
-        and (2) communicate to the PISP which `authChannel` it should use to authenticate their user
+        and (2) communicate to the PISP which `authChannels` it should use to authenticate their user
         with.
 
         When a PISP requests a series of permissions from a DFSP on behalf of a DFSP's customer, 
@@ -598,8 +598,8 @@ paths:
                   $ref: '#/paths/~1tppAccountRequest/post/requestBody/content/application~1json/schema/properties/partyIdInfo'
                 scopes:
                   type: array
-                  minLength: 1
-                  maxLength: 256
+                  minItems: 1
+                  maxItems: 256
                   items:
                     title: Scope
                     type: object
@@ -644,8 +644,8 @@ paths:
                       - actions
                 authChannels:
                   type: array
-                  minLength: 1
-                  maxLength: 256
+                  minItems: 1
+                  maxItems: 256
                   items:
                     $ref: '#/paths/~1tppAccountRequest/post/requestBody/content/application~1json/schema/properties/authChannels/items'
                 callbackUri:

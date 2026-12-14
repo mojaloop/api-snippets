@@ -19,14 +19,14 @@ properties:
     $ref: ./PartyIdInfo.yaml
   scopes:
     type: array
-    minLength: 1
-    maxLength: 256
+    minItems: 1
+    maxItems: 256
     items:
       $ref: ./Scope.yaml
   authChannels:
     type: array
-    minLength: 1
-    maxLength: 256
+    minItems: 1
+    maxItems: 256
     items:
       $ref: ./ConsentRequestChannelType.yaml
   #   The callback uri that the user will be redirected to after completing the
