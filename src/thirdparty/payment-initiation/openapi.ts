@@ -396,6 +396,12 @@ export interface components {
          */
         Currency: "AED" | "AFN" | "ALL" | "AMD" | "ANG" | "AOA" | "ARS" | "AUD" | "AWG" | "AZN" | "BAM" | "BBD" | "BDT" | "BGN" | "BHD" | "BIF" | "BMD" | "BND" | "BOB" | "BRL" | "BSD" | "BTN" | "BWP" | "BYN" | "BZD" | "CAD" | "CDF" | "CHF" | "CLP" | "CNY" | "COP" | "CRC" | "CUC" | "CUP" | "CVE" | "CZK" | "DJF" | "DKK" | "DOP" | "DZD" | "EGP" | "ERN" | "ETB" | "EUR" | "FJD" | "FKP" | "GBP" | "GEL" | "GGP" | "GHS" | "GIP" | "GMD" | "GNF" | "GTQ" | "GYD" | "HKD" | "HNL" | "HRK" | "HTG" | "HUF" | "IDR" | "ILS" | "IMP" | "INR" | "IQD" | "IRR" | "ISK" | "JEP" | "JMD" | "JOD" | "JPY" | "KES" | "KGS" | "KHR" | "KMF" | "KPW" | "KRW" | "KWD" | "KYD" | "KZT" | "LAK" | "LBP" | "LKR" | "LRD" | "LSL" | "LYD" | "MAD" | "MDL" | "MGA" | "MKD" | "MMK" | "MNT" | "MOP" | "MRO" | "MUR" | "MVR" | "MWK" | "MXN" | "MYR" | "MZN" | "NAD" | "NGN" | "NIO" | "NOK" | "NPR" | "NZD" | "OMR" | "PAB" | "PEN" | "PGK" | "PHP" | "PKR" | "PLN" | "PYG" | "QAR" | "RON" | "RSD" | "RUB" | "RWF" | "SAR" | "SBD" | "SCR" | "SDG" | "SEK" | "SGD" | "SHP" | "SLL" | "SOS" | "SPL" | "SRD" | "STD" | "SVC" | "SYP" | "SZL" | "THB" | "TJS" | "TMT" | "TND" | "TOP" | "TRY" | "TTD" | "TVD" | "TWD" | "TZS" | "UAH" | "UGX" | "USD" | "UYU" | "UZS" | "VEF" | "VND" | "VUV" | "WST" | "XAF" | "XCD" | "XDR" | "XOF" | "XPF" | "XTS" | "XXX" | "YER" | "ZAR" | "ZMW" | "ZWD";
         /**
+         * CurrencyConverter
+         * @description Below are the allowed values for the enumeration CurrencyConverter. - PAYER - Currency conversion should be performed by the payer. - PAYEE - Currency conversion should be performed by the payee.
+         * @enum {string}
+         */
+        CurrencyConverter: "PAYER" | "PAYEE";
+        /**
          * DateofBirth (type Date)
          * @description Date of Birth of the Party.
          * @example 1966-06-16
@@ -517,6 +523,14 @@ export interface components {
          * @description FSP identifier.
          */
         FspId: string;
+        /**
+         * FxRate
+         * @description The FxRate object contains information about a currency conversion in the transfer. It can be used by parties to the transfer to exchange information with each other about the exchange rate for the transfer, to ensure that the best rate can be agreed on.
+         */
+        FxRate: {
+            sourceAmount: components["schemas"]["Money"] & unknown;
+            targetAmount: components["schemas"]["Money"] & unknown;
+        };
         /**
          * GeoCode
          * @description Data model for the complex type GeoCode. Indicates the geographic location from where the transaction was initiated.
@@ -666,6 +680,18 @@ export interface components {
             personalInfo?: components["schemas"]["PartyPersonalInfo"];
         };
         /**
+         * Party
+         * @description Data model for the complex type Party.
+         */
+        "Party-2": {
+            partyIdInfo: components["schemas"]["PartyIdInfo-2"];
+            merchantClassificationCode?: components["schemas"]["MerchantClassificationCode"];
+            name?: components["schemas"]["PartyName"];
+            personalInfo?: components["schemas"]["PartyPersonalInfo"];
+            /** @description Currencies in which the party can receive funds. */
+            supportedCurrencies?: components["schemas"]["Currency"][];
+        };
+        /**
          * PartyComplexName
          * @description Data model for the complex type PartyComplexName.
          */
@@ -683,6 +709,16 @@ export interface components {
             partyIdentifier: components["schemas"]["PartyIdentifier"];
             partySubIdOrType?: components["schemas"]["PartySubIdOrType"];
             fspId?: components["schemas"]["FspId"];
+        };
+        /**
+         * PartyIdInfo
+         * @description Data model for the complex type PartyIdInfo. An ExtensionList element has been added to this reqeust in version v1.1
+         */
+        "PartyIdInfo-2": {
+            partyIdType: components["schemas"]["PartyIdType-2"];
+            partyIdentifier: components["schemas"]["PartyIdentifier"];
+            partySubIdOrType?: components["schemas"]["PartySubIdOrType"];
+            fspId?: components["schemas"]["FspId"];
             extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
@@ -694,7 +730,6 @@ export interface components {
             partyIdentifier: components["schemas"]["PartyIdentifier"];
             partySubIdOrType?: components["schemas"]["PartySubIdOrType"];
             fspId?: components["schemas"]["FspId"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * PartyIdType
@@ -745,6 +780,20 @@ export interface components {
          * @enum {string}
          */
         PartyIdType: "MSISDN" | "EMAIL" | "PERSONAL_ID" | "BUSINESS" | "DEVICE" | "ACCOUNT_ID" | "IBAN" | "ALIAS" | "CONSENT" | "THIRD_PARTY_LINK";
+        /**
+         * PartyIdType
+         * @description Below are the allowed values for the enumeration.
+         *     - MSISDN - An MSISDN (Mobile Station International Subscriber Directory Number, that is, the phone number) is used as reference to a participant. The MSISDN identifier should be in international format according to the [ITU-T E.164 standard](https://www.itu.int/rec/T-REC-E.164/en). Optionally, the MSISDN may be prefixed by a single plus sign, indicating the international prefix.
+         *     - EMAIL - An email is used as reference to a participant. The format of the email should be according to the informational [RFC 3696](https://tools.ietf.org/html/rfc3696).
+         *     - PERSONAL_ID - A personal identifier is used as reference to a participant. Examples of personal identification are passport number, birth certificate number, and national registration number. The identifier number is added in the PartyIdentifier element. The personal identifier type is added in the PartySubIdOrType element.
+         *     - BUSINESS - A specific Business (for example, an organization or a company) is used as reference to a participant. The BUSINESS identifier can be in any format. To make a transaction connected to a specific username or bill number in a Business, the PartySubIdOrType element should be used.
+         *     - DEVICE - A specific device (for example, a POS or ATM) ID connected to a specific business or organization is used as reference to a Party. For referencing a specific device under a specific business or organization, use the PartySubIdOrType element.
+         *     - ACCOUNT_ID - A bank account number or FSP account ID should be used as reference to a participant. The ACCOUNT_ID identifier can be in any format, as formats can greatly differ depending on country and FSP.
+         *     - IBAN - A bank account number or FSP account ID is used as reference to a participant. The IBAN identifier can consist of up to 34 alphanumeric characters and should be entered without whitespace.
+         *     - ALIAS An alias is used as reference to a participant. The alias should be created in the FSP as an alternative reference to an account owner. Another example of an alias is a username in the FSP system. The ALIAS identifier can be in any format. It is also possible to use the PartySubIdOrType element for identifying an account under an Alias defined by the PartyIdentifier.
+         * @enum {string}
+         */
+        "PartyIdType-2": "MSISDN" | "EMAIL" | "PERSONAL_ID" | "BUSINESS" | "DEVICE" | "ACCOUNT_ID" | "IBAN" | "ALIAS";
         /**
          * PartyIdTypeTPLink
          * @description - THIRD_PARTY_LINK - is the DFSP's internal reference which allows DFSP to find out the corresponding consent
@@ -805,49 +854,20 @@ export interface components {
          * @description The object sent in the POST /quotes request.
          */
         QuotesPostRequest: {
-            /**
-             * @description Common ID between the FSPs for the quote object, decided by the Payer FSP. The ID should be reused for resends of the same quote for a transaction. A new ID should be generated for each new quote for a transaction.
-             * @example b51ec534-ee48-4575-b6a9-ead2955b8069
-             */
             quoteId: components["schemas"]["CorrelationId"];
-            /**
-             * @description Common ID (decided by the Payer FSP) between the FSPs for the future transaction object. The actual transaction will be created as part of a successful transfer process. The ID should be reused for resends of the same quote for a transaction. A new ID should be generated for each new quote for a transaction.
-             * @example a8323bc6-c228-4df2-ae82-e5a997baf899
-             */
             transactionId: components["schemas"]["CorrelationId"];
-            /**
-             * @description Identifies an optional previously-sent transaction request.
-             * @example a8323bc6-c228-4df2-ae82-e5a997baf890
-             */
             transactionRequestId?: components["schemas"]["CorrelationId"];
-            /** @description Information about the Payee in the proposed financial transaction. */
-            payee: components["schemas"]["Party"];
-            /** @description Information about the Payer in the proposed financial transaction. */
-            payer: components["schemas"]["Party"];
-            /**
-             * @description SEND for send amount, RECEIVE for receive amount.
-             * @example SEND
-             */
+            payee: components["schemas"]["Party-2"];
+            payer: components["schemas"]["Party-2"];
             amountType: components["schemas"]["AmountType"];
-            /** @description Depending on amountType - If SEND - The amount the Payer would like to send, that is, the amount that should be withdrawn from the Payer account including any fees. The amount is updated by each participating entity in the transaction. If RECEIVE - The amount the Payee should receive, that is, the amount that should be sent to the receiver exclusive any fees. The amount is not updated by any of the participating entities. */
             amount: components["schemas"]["Money"];
-            /** @description The fees in the transaction. The fees element should be empty if fees should be non-disclosed. The fees element should be non-empty if fees should be disclosed. */
             fees?: components["schemas"]["Money"];
-            /** @description Type of transaction for which the quote is requested. */
             transactionType: components["schemas"]["TransactionType"];
-            /** @description Longitude and Latitude of the initiating Party. Can be used to detect fraud. */
+            converter?: components["schemas"]["CurrencyConverter"] & unknown;
+            currencyConversion?: components["schemas"]["FxRate"] & unknown;
             geoCode?: components["schemas"]["GeoCode"];
-            /**
-             * @description A memo that will be attached to the transaction.
-             * @example Free-text memo.
-             */
             note?: components["schemas"]["Note"];
-            /**
-             * @description Expiration is optional. It can be set to get a quick failure in case the peer FSP takes too long to respond. Also, it may be beneficial for Consumer, Agent, and Merchant to know that their request has a time limit.
-             * @example 2016-05-24T08:38:08.699-04:00
-             */
             expiration?: components["schemas"]["DateTime"];
-            /** @description Optional extension, specific to deployment. */
             extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
@@ -962,7 +982,6 @@ export interface components {
         TransfersPostRequestFIDO: {
             responseType: components["schemas"]["AuthorizationResponseTypeAccepted"];
             signedPayload: components["schemas"]["SignedPayloadFIDO"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * TransfersPostRequestGeneric
@@ -971,7 +990,6 @@ export interface components {
         TransfersPostRequestGeneric: {
             responseType: components["schemas"]["AuthorizationResponseTypeAccepted"];
             signedPayload: components["schemas"]["SignedPayloadGeneric"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * tppTransactionRequestPostRequest
@@ -1000,7 +1018,6 @@ export interface components {
              * @example 2016-05-24T08:38:08.699-04:00
              */
             expiration: string;
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * tppAuthorizationsPostRequest
@@ -1027,7 +1044,6 @@ export interface components {
             transactionType: components["schemas"]["TransactionType"];
             /** @description The time by which the transfer must be completed, set by the payee DFSP. */
             expiration: components["schemas"]["DateTime"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * tppTransfersPostRequest
@@ -1037,7 +1053,6 @@ export interface components {
             executionRequestId: components["schemas"]["CorrelationId"];
             transactionRequestId: components["schemas"]["CorrelationId"];
             authenticationInfo: components["schemas"]["TransfersPostRequestGeneric"] | components["schemas"]["TransfersPostRequestFIDO"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
         /**
          * tppTransfersPutResponse
@@ -1050,7 +1065,6 @@ export interface components {
         tppTransfersPutResponse: {
             completedTimestamp?: components["schemas"]["DateTime"];
             transactionState: components["schemas"]["TransactionState"];
-            extensionList?: components["schemas"]["ExtensionList"];
         };
     };
     responses: {
