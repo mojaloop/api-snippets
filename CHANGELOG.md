@@ -1,4 +1,11 @@
 # Changelog: [mojaloop/api-snippets](https://github.com/mojaloop/api-snippets)
+### [18.4.5](https://github.com/mojaloop/api-snippets/compare/v18.4.4...v18.4.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* align pisp v2 api specification with pisp sig documentation ([#232](https://github.com/mojaloop/api-snippets/issues/232)) ([8718726](https://github.com/mojaloop/api-snippets/commit/87187262b312e2ee8a2dd6cb218a0bd8010ba922))
+
 ### [18.4.4](https://github.com/mojaloop/api-snippets/compare/v18.4.3...v18.4.4) (2026-12-09)
 
 
